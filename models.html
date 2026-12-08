@@ -1,1 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Классы и модели — Электросамокаты</title>
+  <link rel="stylesheet" href="css/settings.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">
+        <span class="logo__icon" aria-hidden="true">🛴</span>
+        <span>Электросамокаты</span>
+      </a>
+      <nav class="nav" aria-label="Основная навигация">
+        <ul class="nav__list">
+          <li><a href="index.html" class="nav__link">Главная</a></li>
+          <li><a href="models.html" class="nav__link nav__link--active">Классы и модели</a></li>
+          <li><a href="safety.html" class="nav__link">ПДД и безопасность</a></li>
+          <li><a href="tech.html" class="nav__link">Устройство и подбор</a></li>
+          <li><a href="feedback.html" class="nav__link">Вопросы и FAQ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
+  <main class="main">
+    <div class="container">
+      <h1 class="section-title">Справочник моделей электросамокатов</h1>
+      <p class="section-subtitle">
+        Используйте фильтр по назначению или поиск по названию. Нажмите на любую карточку самоката, чтобы открыть его подробное описание.
+      </p>
+
+      <div class="filter-bar">
+        <div style="flex: 1; min-width: 210px;">
+          <label for="filter-category" class="form__label">Класс самоката:</label>
+          <select id="filter-category" class="form__select">
+            <option value="all">Все классы (6 моделей)</option>
+            <option value="light">Лёгкие (до 16 кг)</option>
+            <option value="city">Городские (дальнобойные)</option>
+            <option value="offroad">Внедорожные (повышенной мощности)</option>
+          </select>
+        </div>
+        <div style="flex: 2; min-width: 240px;">
+          <label for="filter-search" class="form__label">Поиск по названию или характеристикам:</label>
+          <input type="text" id="filter-search" class="form__input" placeholder="Например: Ninebot, подвеска, 500...">
+        </div>
+      </div>
+
+      <section id="scooters-catalog" class="grid" aria-live="polite"></section>
+    </div>
+  </main>
+
+  <div id="scooter-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal__dialog">
+      <div class="modal__header">
+        <div>
+          <span id="modal-badge" class="card__badge"></span>
+          <h2 id="modal-title" class="card__title" style="margin-bottom: 0;"></h2>
+        </div>
+        <button type="button" id="modal-close" class="modal__close" aria-label="Закрыть окно">✕</button>
+      </div>
+      <div class="modal__body">
+        <div id="modal-visual" class="card__visual" style="border-radius: 10px; border: 1px solid var(--border-color); margin-bottom: 18px;"></div>
+        <p id="modal-overview" class="modal__overview"></p>
+        <div id="modal-specs" class="modal__grid"></div>
+        <div class="modal__notes">
+          <div>
+            <div class="modal__note-title">Преимущества модели</div>
+            <p id="modal-pros" class="modal__note-text"></p>
+          </div>
+          <div>
+            <div class="modal__note-title">На что обратить внимание</div>
+            <p id="modal-cons" class="modal__note-text"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <p class="footer__text">
+        Курсовая работа: Клиентская часть интернет-ресурса «Электросамокаты»<br><br>
+        Выполнил: Пименов Иван Вадимович, группа ИКБО-22-25
+      </p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
