@@ -1,1 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вопросы и FAQ — Электросамокаты</title>
+  <link rel="stylesheet" href="css/settings.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">
+        <span class="logo__icon" aria-hidden="true">🛴</span>
+        <span>Электросамокаты</span>
+      </a>
+      <nav class="nav" aria-label="Основная навигация">
+        <ul class="nav__list">
+          <li><a href="index.html" class="nav__link">Главная</a></li>
+          <li><a href="models.html" class="nav__link">Классы и модели</a></li>
+          <li><a href="safety.html" class="nav__link">ПДД и безопасность</a></li>
+          <li><a href="tech.html" class="nav__link">Устройство и подбор</a></li>
+          <li><a href="feedback.html" class="nav__link nav__link--active">Вопросы и FAQ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
+  <main class="main">
+    <div class="container">
+      <h1 class="section-title">Часто задаваемые вопросы (FAQ)</h1>
+      <p class="section-subtitle">Ответы на распространённые правовые и технические вопросы владельцев электросамокатов</p>
+
+      <div class="grid" style="margin-bottom: 36px;">
+        <article class="card">
+          <div class="card__body">
+            <div>
+              <span class="card__badge">Право</span>
+              <h2 class="card__title">Нужны ли водительские права?</h2>
+              <p class="card__desc">
+                Для управления СИМ с номинальной мощностью двигателя до 250 Вт водительское удостоверение не требуется. Для более мощных моделей (от 250 Вт до 4 кВт), приравненных к мопедам, необходимы права категории «М».
+              </p>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card__body">
+            <div>
+              <span class="card__badge">Обслуживание</span>
+              <h2 class="card__title">Как правильно хранить самокат зимой?</h2>
+              <p class="card__desc">
+                Хранить электросамокат следует в сухом отапливаемом помещении. Заряд литий-ионного аккумулятора необходимо поддерживать на уровне 50–60% и проверять напряжение раз в 1–2 месяца.
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <h2 class="section-title">Задать вопрос редакции портала</h2>
+      <p class="section-subtitle">Если вы не нашли нужную информацию в справочнике, отправьте обращение через форму ниже:</p>
+
+      <form id="feedback-form" class="form">
+        <div class="form__group">
+          <label for="user-name" class="form__label">Ваше имя:</label>
+          <input type="text" id="user-name" class="form__input" placeholder="Иван" required>
+        </div>
+        <div class="form__group">
+          <label for="user-email" class="form__label">Электронная почта:</label>
+          <input type="email" id="user-email" class="form__input" placeholder="student@example.ru" required>
+        </div>
+        <div class="form__group">
+          <label for="user-topic" class="form__label">Тема обращения:</label>
+          <select id="user-topic" class="form__select">
+            <option value="Выбор модели">Помощь в выборе модели</option>
+            <option value="ПДД и законы">Уточнение по ПДД РФ</option>
+            <option value="Обслуживание АКБ">Техническое обслуживание и АКБ</option>
+          </select>
+        </div>
+        <div class="form__group">
+          <label for="user-message" class="form__label">Текст вопроса:</label>
+          <textarea id="user-message" class="form__textarea" rows="4" placeholder="Опишите ваш вопрос..." required></textarea>
+        </div>
+        <button type="submit" class="btn">Отправить вопрос</button>
+        <div id="feedback-result" class="form__result" role="status"></div>
+      </form>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p class="footer__text">
+        Курсовая работа: Клиентская часть интернет-ресурса «Электросамокаты»<br><br>
+        Выполнил: Пименов Иван Вадимович, группа ИКБО-22-25
+      </p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
