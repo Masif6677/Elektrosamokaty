@@ -1,1 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Электросамокаты — Информационный справочник</title>
+  <link rel="stylesheet" href="css/settings.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">
+        <span class="logo__icon" aria-hidden="true">🛴</span>
+        <span>Электросамокаты</span>
+      </a>
+      <nav class="nav" aria-label="Основная навигация">
+        <ul class="nav__list">
+          <li><a href="index.html" class="nav__link nav__link--active">Главная</a></li>
+          <li><a href="models.html" class="nav__link">Классы и модели</a></li>
+          <li><a href="safety.html" class="nav__link">ПДД и безопасность</a></li>
+          <li><a href="tech.html" class="nav__link">Устройство и подбор</a></li>
+          <li><a href="feedback.html" class="nav__link">Вопросы и FAQ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
+  <main class="main">
+    <div class="container">
+      <section class="hero">
+        <span class="hero__tag">Информационный справочник СИМ</span>
+        <h1 class="hero__title">Информационный справочник об электросамокатах</h1>
+        <p class="hero__subtitle">
+          Выберите раздел, чтобы изучить классы средств индивидуальной мобильности, правила дорожного движения и техническое устройство современного городского электротранспорта.
+        </p>
+        <p class="hero__quote">«Современный городской транспорт начинается с культуры и безопасности движения»</p>
+        <a href="models.html" class="btn">Открыть справочник моделей</a>
+      </section>
+
+      <h2 class="section-title">Разделы информационного ресурса</h2>
+      <p class="section-subtitle">Полная справочная база для владельцев и новичков в сфере персонального электротранспорта</p>
+
+      <div class="grid">
+        <article class="card">
+          <div class="card__visual" aria-hidden="true">
+            <svg width="110" height="80" viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="26" cy="70" r="11"/><circle cx="94" cy="70" r="11"/>
+              <path d="M37 70H83"/><path d="M83 70L72 20H62"/><path d="M26 59L37 70"/>
+            </svg>
+          </div>
+          <div class="card__body">
+            <div>
+              <span class="card__badge">Раздел I</span>
+              <h3 class="card__title">Классы и модели</h3>
+              <p class="card__desc">Лёгкие городские, дальнобойные и внедорожные электросамокаты с фильтром и подробными карточками характеристик.</p>
+            </div>
+            <a href="models.html" class="card__link">Перейти к каталогу →</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__visual" aria-hidden="true">
+            <svg width="110" height="80" viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="60" cy="45" r="28"/><path d="M60 30V47"/><circle cx="60" cy="58" r="1.5" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="card__body">
+            <div>
+              <span class="card__badge">Раздел II</span>
+              <h3 class="card__title">ПДД и безопасность</h3>
+              <p class="card__desc">Скоростные лимиты для СИМ, правила проезда пешеходных переходов, дорожные знаки и требования к экипировке.</p>
+            </div>
+            <a href="safety.html" class="card__link">Изучить нормативы →</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__visual" aria-hidden="true">
+            <svg width="110" height="80" viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="28" y="30" width="60" height="30" rx="4"/><path d="M88 40H94V50H88"/><path d="M44 45H54M49 40V50M66 45H76"/>
+            </svg>
+          </div>
+          <div class="card__body">
+            <div>
+              <span class="card__badge">Раздел III</span>
+              <h3 class="card__title">Устройство и подбор</h3>
+              <p class="card__desc">Мотор-колесо BLDC, литий-ионные батареи, контроллер и интерактивный подборщик модели под ваши задачи.</p>
+            </div>
+            <a href="tech.html" class="card__link">Подобрать самокат →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p class="footer__text">
+        Курсовая работа: Клиентская часть интернет-ресурса «Электросамокаты»<br><br>
+        Выполнил: Пименов Иван Вадимович, группа ИКБО-22-25
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
