@@ -1,1 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Устройство и подбор — Электросамокаты</title>
+  <link rel="stylesheet" href="css/settings.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">
+        <span class="logo__icon" aria-hidden="true">🛴</span>
+        <span>Электросамокаты</span>
+      </a>
+      <nav class="nav" aria-label="Основная навигация">
+        <ul class="nav__list">
+          <li><a href="index.html" class="nav__link">Главная</a></li>
+          <li><a href="models.html" class="nav__link">Классы и модели</a></li>
+          <li><a href="safety.html" class="nav__link">ПДД и безопасность</a></li>
+          <li><a href="tech.html" class="nav__link nav__link--active">Устройство и подбор</a></li>
+          <li><a href="feedback.html" class="nav__link">Вопросы и FAQ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
+  <main class="main">
+    <div class="container">
+      <h1 class="section-title">Техническое устройство и подбор модели</h1>
+      <p class="section-subtitle">
+        Основные конструктивные узлы современного электросамоката и интерактивный помощник выбора оптимальной модели.
+      </p>
+
+      <div class="grid" style="margin-bottom: 36px;">
+        <article class="card">
+          <div class="card__body">
+            <div>
+              <span class="card__badge">Двигатель</span>
+              <h2 class="card__title">Мотор-колесо (BLDC)</h2>
+              <p class="card__desc">
+                Бесщёточный электродвигатель постоянного тока, встроенный в обод колеса. Отличается высоким КПД, отсутствием трущихся щёток и минимальным техническим обслуживанием.
+              </p>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card__body">
+            <div>
+              <span class="card__badge">Питание</span>
+              <h2 class="card__title">Литий-ионная АКБ и BMS</h2>
+              <p class="card__desc">
+                Сборка из ячеек формата 18650 или 21700. Плата BMS защищает батарею от перезаряда, глубокого разряда, перегрева и короткого замыкания, балансируя напряжение.
+              </p>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card__body">
+            <div>
+              <span class="card__badge">Управление</span>
+              <h2 class="card__title">Контроллер и рекуперация</h2>
+              <p class="card__desc">
+                Электронный блок регулирует подачу тока на фазы мотора по сигналу с курка газа, а при торможении возвращает часть кинетической энергии обратно в батарею.
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <h2 class="section-title">Интерактивный подборщик электросамоката</h2>
+      <p class="section-subtitle">
+        Укажите ваши ежедневные сценарии поездок, и система определит подходящий класс СИМ и порекомендует конкретную модель из справочника:
+      </p>
+
+      <form id="scooter-picker-form" class="form">
+        <div class="form__group">
+          <label for="picker-distance" class="form__label">Типичная дистанция поездок за день:</label>
+          <select id="picker-distance" class="form__select">
+            <option value="short">До 15 км (доехать до метро, учёбы или магазина)</option>
+            <option value="medium" selected>15–35 км (полноценные поездки по городу без подзарядки)</option>
+            <option value="long">Более 35 км (длительные маршруты и загородные прогулки)</option>
+          </select>
+        </div>
+        <div class="form__group">
+          <label for="picker-road" class="form__label">Качество дорожного покрытия:</label>
+          <select id="picker-road" class="form__select">
+            <option value="smooth">Ровный асфальт и велодорожки</option>
+            <option value="mixed" selected>Городской асфальт, плитка и стыки бордюров</option>
+            <option value="rough">Брусчатка, грунтовые парковые тропы и подъёмы</option>
+          </select>
+        </div>
+        <div class="form__group">
+          <label for="picker-carry" class="form__label">Необходимость переносить самокат в руках:</label>
+          <select id="picker-carry" class="form__select">
+            <option value="often">Часто (метро, автобус, лестница без лифта)</option>
+            <option value="rare" selected>Иногда (занести в подъезд или положить в багажник)</option>
+            <option value="never">Практически не ношу (хранение в гараже или на 1 этаже)</option>
+          </select>
+        </div>
+        <button type="submit" class="btn">Подобрать подходящий самокат</button>
+
+        <div id="picker-result" class="picker-result" role="status">
+          <h3 id="picker-result-title" class="picker-result__title"></h3>
+          <p id="picker-result-text" class="picker-result__text"></p>
+          <div id="picker-result-model" class="picker-result__model"></div>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <div id="scooter-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal__dialog">
+      <div class="modal__header">
+        <div>
+          <span id="modal-badge" class="card__badge"></span>
+          <h2 id="modal-title" class="card__title" style="margin-bottom: 0;"></h2>
+        </div>
+        <button type="button" id="modal-close" class="modal__close" aria-label="Закрыть окно">✕</button>
+      </div>
+      <div class="modal__body">
+        <div id="modal-visual" class="card__visual" style="border-radius: 10px; border: 1px solid var(--border-color); margin-bottom: 18px;"></div>
+        <p id="modal-overview" class="modal__overview"></p>
+        <div id="modal-specs" class="modal__grid"></div>
+        <div class="modal__notes">
+          <div>
+            <div class="modal__note-title">Преимущества модели</div>
+            <p id="modal-pros" class="modal__note-text"></p>
+          </div>
+          <div>
+            <div class="modal__note-title">На что обратить внимание</div>
+            <p id="modal-cons" class="modal__note-text"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <p class="footer__text">
+        Курсовая работа: Клиентская часть интернет-ресурса «Электросамокаты»<br><br>
+        Выполнил: Пименов Иван Вадимович, группа ИКБО-22-25
+      </p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
