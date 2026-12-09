@@ -513,3 +513,37 @@
     font-size: 1.55rem;
   }
 }
+.theme-toggle {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  margin-left: 8px;
+  transition: background-color var(--transition), border-color var(--transition);
+}
+
+.theme-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.16);
+  border-color: var(--accent-primary);
+}
+
+[data-theme="dark"] .form__input,
+[data-theme="dark"] .form__select,
+[data-theme="dark"] .form__textarea,
+[data-theme="dark"] .modal__spec-box,
+[data-theme="dark"] .picker-result__model,
+[data-theme="dark"] .table th,
+[data-theme="dark"] .btn--outline,
+[data-theme="dark"] .modal__close {
+  background-color: #0f172a;
+  color: var(--text-main);
+}
+
+[data-theme="dark"] .modal__dialog {
+  background-color: var(--bg-surface);
+}
