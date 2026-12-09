@@ -1,5 +1,34 @@
 import { scootersData, scooterSvgs } from "./data.js";
 
+const savedTheme = localStorage.getItem("site-theme");
+if (savedTheme === "dark") {
+  document.documentElement.setAttribute("data-theme", "dark");
+}
+
+function initThemeToggle() {
+  const toggleBtn = document.getElementById("theme-toggle");
+  if (!toggleBtn) return;
+
+  const updateButtonLabel = () => {
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    toggleBtn.textContent = isDark ? "☀️ Светлая тема" : "🌙 Тёмная тема";
+  };
+
+  updateButtonLabel();
+
+  toggleBtn.addEventListener("click", () => {
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    if (isDark) {
+      document.documentElement.removeAttribute("data-theme");
+      localStorage.setItem("site-theme", "light");
+    } else {
+      document.documentElement.setAttribute("data-theme", "dark");
+      localStorage.setItem("site-theme", "dark");
+    }
+    updateButtonLabel();
+  });
+}
+
 function openScooterModal(scooterId) {
   const scooter = scootersData.find((item) => item.id === Number(scooterId));
   const modal = document.getElementById("scooter-modal");
@@ -186,6 +215,7 @@ function initFeedbackForm() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  initThemeToggle();
   initModal();
   initCatalog();
   initScooterPicker();
